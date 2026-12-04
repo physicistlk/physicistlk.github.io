@@ -117,7 +117,7 @@ export function createTheory(domRoot, sceneRoot) {
       for (const beat of beats) {
         const { def, el, words } = beat;
         const local = (p - def.start) / def.dur;
-        const alive = local > -0.02 && local < 1.55;
+        const alive = local > -0.02 && local < 1.04;
 
         if (!alive) {
           if (el.style.opacity !== '0') {
@@ -130,10 +130,9 @@ export function createTheory(domRoot, sceneRoot) {
 
         // the paragraph itself drifts with parallax depth
         const depth = def.depth;
-        const drift = THREE.MathUtils.clamp(local, -0.4, 1.6);
-        // rise, hold, then dissolve before the next beat takes the stage
-        const rise = THREE.MathUtils.clamp(local * 7 + 0.15, 0, 1);
-        const fall = 1 - THREE.MathUtils.clamp((local - 0.92) / 0.5, 0, 1);
+        // rise, hold, then dissolve cleanly before the next beat arrives (no mobile overlap)
+        const rise = THREE.MathUtils.clamp(local * 6.5 + 0.12, 0, 1);
+        const fall = 1 - THREE.MathUtils.clamp((local - 0.78) / 0.24, 0, 1);
         el.style.opacity = String(rise * fall);
         el.style.setProperty(
           '--shiftY',
@@ -154,9 +153,9 @@ export function createTheory(domRoot, sceneRoot) {
       }
 
       // ---- process flow ------------------------------------------------
-      // the flow fades up as the tool dissolves, and advances with the text
+      // the flow fades up as the tool dissolves, and clears before UV lithography enters
       const flowIn = THREE.MathUtils.smoothstep(p, 0.30, 0.345);
-      const flowOut = 1 - THREE.MathUtils.smoothstep(p, 0.535, 0.575);
+      const flowOut = 1 - THREE.MathUtils.smoothstep(p, 0.49, 0.525);
       flow.visible = flowIn * flowOut > 0.01;
       flow.material?.opacity;
       rail.material.opacity = 0.5 * flowIn * flowOut;

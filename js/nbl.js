@@ -11,6 +11,10 @@
   const root = document.documentElement;
 
   function initTheme() {
+    if (root.classList.contains('embed')) {
+      root.classList.remove('light');
+      return;
+    }
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme === 'light') {
       root.classList.add('light');
@@ -145,24 +149,61 @@
   const filterChips = document.querySelectorAll('[data-filter]');
   const searchInput = document.querySelector('[data-search-input]');
   const pubCards = document.querySelectorAll('[data-pub-item]');
+  const patentsSection = document.getElementById('patents');
+  const pubContainer = document.getElementById('publications-container');
 
   let activeCategory = 'all';
   let searchQuery = '';
 
+  function ensureEmptyState() {
+    let el = document.getElementById('pub-empty-state');
+    if (!el && pubContainer) {
+      el = document.createElement('div');
+      el.id = 'pub-empty-state';
+      el.className = 'card pub-empty-state';
+      el.style.display = 'none';
+      el.innerHTML =
+        '<p style="margin:0 0 1rem;color:var(--text-secondary)">No matching publications or patents found.</p>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="pub-reset-btn">Reset filters</button>';
+      pubContainer.parentNode.insertBefore(el, pubContainer.nextSibling);
+      el.querySelector('#pub-reset-btn')?.addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        filterChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-filter') === 'all'));
+        filterPublications();
+      });
+    }
+    return el;
+  }
+
   function filterPublications() {
+    let visibleTotal = 0;
+    let visiblePatents = 0;
+
     pubCards.forEach(card => {
       const categories = (card.getAttribute('data-categories') || '').toLowerCase();
       const text = card.textContent.toLowerCase();
 
       const matchesCat = activeCategory === 'all' || categories.includes(activeCategory);
       const matchesSearch = !searchQuery || text.includes(searchQuery);
+      const show = matchesCat && matchesSearch;
 
-      if (matchesCat && matchesSearch) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
+      card.style.display = show ? '' : 'none';
+      if (show) {
+        visibleTotal++;
+        if (patentsSection && patentsSection.contains(card)) visiblePatents++;
       }
     });
+
+    if (patentsSection) {
+      patentsSection.style.display = visiblePatents > 0 ? '' : 'none';
+    }
+
+    const emptyEl = ensureEmptyState();
+    if (emptyEl) {
+      emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
+    }
   }
 
   filterChips.forEach(chip => {
@@ -185,7 +226,7 @@
   document.querySelectorAll('[data-copy-bibtex]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const bibtex = btn.getAttribute('data-bibtex');
+      const bibtex = btn.getAttribute('data-copy-bibtex') || btn.getAttribute('data-bibtex');
       if (bibtex) {
         navigator.clipboard.writeText(bibtex).then(() => {
           showToast('BibTeX citation copied to clipboard!');
@@ -199,7 +240,7 @@
   document.querySelectorAll('[data-copy-apa]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const apa = btn.getAttribute('data-apa');
+      const apa = btn.getAttribute('data-copy-apa') || btn.getAttribute('data-apa');
       if (apa) {
         navigator.clipboard.writeText(apa).then(() => {
           showToast('APA citation copied to clipboard!');
