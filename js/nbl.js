@@ -11,15 +11,11 @@
   const root = document.documentElement;
 
   function initTheme() {
-    if (root.classList.contains('embed')) {
-      root.classList.remove('light');
-      return;
-    }
     const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme === 'light') {
-      root.classList.add('light');
-    } else {
+    if (savedTheme === 'dark') {
       root.classList.remove('light');
+    } else {
+      root.classList.add('light');
     }
   }
   initTheme();

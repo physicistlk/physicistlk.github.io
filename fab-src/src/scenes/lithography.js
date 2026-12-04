@@ -189,6 +189,24 @@ export function createLithography() {
   return {
     group,
 
+    setLightMode(isLight) {
+      siBodyMat.color.setHex(isLight ? 0x152233 : 0x0e1824);
+      rimMat.color.setHex(isLight ? 0x0284c7 : 0x7dd3fc);
+      rimMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+      rimMat.needsUpdate = true;
+      dieMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+      dieMat.needsUpdate = true;
+      uvCoreMat.color.setHex(isLight ? 0x7c3aed : 0xc4b5fd);
+      uvCoreMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+      uvCoreMat.needsUpdate = true;
+      uvHaloMat.color.setHex(isLight ? 0x0284c7 : 0x38bdf8);
+      uvHaloMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+      uvHaloMat.needsUpdate = true;
+      waveRingMat.color.setHex(isLight ? 0x7c3aed : 0xa78bfa);
+      waveRingMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+      waveRingMat.needsUpdate = true;
+    },
+
     /**
      * Update the UV exposure & chip formation directly from scroll progress p.
      * Active window: p in [0.51 .. 0.77].

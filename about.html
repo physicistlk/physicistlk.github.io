@@ -6,7 +6,7 @@
   <title>About PI — Dr. Lokesh Kumar | Neuromorphic Bioelectronics Lab (NBL)</title>
   <meta name="description" content="Dr. Lokesh Kumar is an Assistant Professor of Physics at NIT Calicut and Principal Investigator of the Neuromorphic Bioelectronics Lab (NBL). Research in OECTs, neuromorphic devices, oxide semiconductors, and bioelectronic sensors.">
   <meta name="author" content="Dr. Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dr. Lokesh Kumar — Principal Investigator | NBL, NIT Calicut">
   <meta property="og:description" content="Assistant Professor of Physics at NIT Calicut. OECTs, neuromorphic devices, and bioelectronic sensors.">
@@ -19,9 +19,14 @@
   <link rel="stylesheet" href="css/nbl.css">
   <script>
     (function () {
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        if (localStorage.getItem("nbl_theme") === "light") document.documentElement.classList.add("light");
-      } catch (e) {}
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
     })();
   </script>
 </head>

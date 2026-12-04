@@ -6,7 +6,7 @@
   <title>NBL — Neuromorphic Bioelectronics Lab · Fabrication Story</title>
   <meta name="description" content="A scroll-driven descent into the semiconductor world: lithography, etch and deposition, and the thin-film transistors, CMOS chips and biosensors they become.">
   <meta name="author" content="Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f4f7fb">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NBL — Neuromorphic Bioelectronics Lab · Fabrication Story">
   <meta property="og:description" content="Light, etch and layer — and the sensors they become. An interactive 3D narrative of charge, ions and atoms.">
@@ -15,6 +15,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('nbl_theme') !== 'dark') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('light');
+      }
+    })();
+  </script>
 </head>
 <body class="is-loading">
   <a class="fab-skip-link" href="#lab">Skip 3D intro to NBL Lab</a>
@@ -27,18 +38,24 @@
   <!-- minimal navigation ------------------------------------------------ -->
   <header class="hud-nav" id="hud-nav">
     <a class="hud-nav__brand" href="index.html"><span class="hud-nav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#050b14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>NBL · NEUROMORPHIC BIOELECTRONICS LAB</a>
-    <nav class="hud-nav__links" aria-label="Primary">
-      <a href="about.html">About</a>
-      <a href="research.html">Research</a>
-      <a href="publications.html">Publications</a>
-      <a href="#lab">The Lab</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-    <button class="hud-nav__toggle" id="menu-toggle" type="button"
-            aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-      <span class="hud-nav__toggle-bar"></span>
-      <span class="hud-nav__toggle-bar"></span>
-    </button>
+    <div class="hud-nav__right">
+      <nav class="hud-nav__links" aria-label="Primary">
+        <a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="#lab">The Lab</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="hud-nav__theme" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="hud-nav__toggle" id="menu-toggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span class="hud-nav__toggle-bar"></span>
+        <span class="hud-nav__toggle-bar"></span>
+      </button>
+    </div>
   </header>
 
   <!-- menu ------------------------------------------------------------- -->

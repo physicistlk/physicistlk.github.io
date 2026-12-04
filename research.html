@@ -6,7 +6,7 @@
   <title>Research Thrusts &amp; Facilities | Neuromorphic Bioelectronics Lab | NIT Calicut</title>
   <meta name="description" content="Research thrusts in neuromorphic transistors, OECTs, biosensors, 2D graphene electronics, and cleanroom instrumentation at the Neuromorphic Bioelectronics Laboratory, NIT Calicut.">
   <meta name="author" content="Dr. Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
@@ -22,10 +22,14 @@
 
   <script>
     (function () {
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        var t = localStorage.getItem("nbl_theme");
-        if (t === "light") document.documentElement.classList.add("light");
-      } catch (e) {}
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
     })();
   </script>
 </head>

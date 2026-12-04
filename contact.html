@@ -6,7 +6,7 @@
   <title>Contact &amp; Join | Neuromorphic Bioelectronics Lab | NIT Calicut</title>
   <meta name="description" content="Get in touch with Dr. Lokesh Kumar at the Department of Physics, NIT Calicut. Open positions for PhD scholars, MSc projects, and academic/industry collaborations.">
   <meta name="author" content="Dr. Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
@@ -22,10 +22,14 @@
 
   <script>
     (function () {
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        var t = localStorage.getItem("nbl_theme");
-        if (t === "light") document.documentElement.classList.add("light");
-      } catch (e) {}
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
     })();
   </script>
 </head>

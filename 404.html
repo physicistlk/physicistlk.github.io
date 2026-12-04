@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found | Neuromorphic Bioelectronics Lab</title>
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="css/nbl.css">
   <script>
     (function () {
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        var t = localStorage.getItem("nbl_theme");
-        if (t === "light") document.documentElement.classList.add("light");
-      } catch (e) {}
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
     })();
   </script>
 </head>

@@ -6,7 +6,7 @@
   <title>Publications &amp; Patents | Neuromorphic Bioelectronics Lab | NIT Calicut</title>
   <meta name="description" content="Peer-reviewed research publications, journal articles, and granted Indian patents by Dr. Lokesh Kumar and the Neuromorphic Bioelectronics Lab at NIT Calicut.">
   <meta name="author" content="Dr. Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
 
   <!-- Google Scholar & Highwire Press Meta Tags -->
   <meta name="citation_title" content="Bio-Realistic Emulation of Complex Synaptic Plasticity and Logic via a Fully Screen-Printed Flexible Neuromorphic Transistor">
@@ -43,10 +43,14 @@
 
   <script>
     (function () {
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        var t = localStorage.getItem("nbl_theme");
-        if (t === "light") document.documentElement.classList.add("light");
-      } catch (e) {}
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
+      }
     })();
   </script>
 </head>

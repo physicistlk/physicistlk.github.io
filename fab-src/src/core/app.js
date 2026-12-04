@@ -53,6 +53,7 @@ export class Narrative {
     window.addEventListener('resize', this._onResize);
     this._onResize();
     this._initLab();
+    this.applyTheme(document.documentElement.classList.contains('light'));
 
     this.clock = new THREE.Clock();
     this._raf = requestAnimationFrame(this._loop.bind(this));
@@ -86,7 +87,8 @@ export class Narrative {
     this.scene.environmentIntensity = 1.35;
 
     // ambient so the metal never reads as pure black
-    this.scene.add(new THREE.AmbientLight(0x33465c, 1.1));
+    this.ambientLight = new THREE.AmbientLight(0x33465c, 1.1);
+    this.scene.add(this.ambientLight);
 
     // the notched silicon wafer backdrop anchored to the camera
     this.wafer = createWafer({ radius: 60 });
@@ -147,6 +149,15 @@ export class Narrative {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle?.addEventListener('click', () => {
+      const nextLight = !document.documentElement.classList.contains('light');
+      try {
+        localStorage.setItem('nbl_theme', nextLight ? 'light' : 'dark');
+      } catch (e) {}
+      this.applyTheme(nextLight);
+    });
+
     // the menu — one tap from the front page to any page of the site
     const menu = document.getElementById('menu');
     const menuToggle = document.getElementById('menu-toggle');
@@ -185,6 +196,29 @@ export class Narrative {
     }
   }
 
+  /** Sync Light / Dark theme across CSS, Three.js 3D scene, and embedded #lab iframe. */
+  applyTheme(isLight) {
+    document.documentElement.classList.toggle('light', isLight);
+    const bgHex = isLight ? 0xf4f7fb : 0x090b10;
+    this.renderer.setClearColor(bgHex, 1);
+    this.scene.background.setHex(bgHex);
+    this.scene.fog.color.setHex(bgHex);
+    this.scene.fog.density = isLight ? 0.0045 : 0.0085;
+    if (this.ambientLight) {
+      this.ambientLight.color.setHex(isLight ? 0xcbd5e1 : 0x33465c);
+      this.ambientLight.intensity = isLight ? 1.85 : 1.1;
+    }
+    this.bloom.strength = isLight ? 0.14 : 0.58;
+    this.bloom.threshold = isLight ? 0.85 : 0.62;
+    this.wafer?.setLightMode?.(isLight);
+    this.litho?.setLightMode?.(isLight);
+
+    const frame = document.getElementById('lab-frame');
+    try {
+      frame?.contentDocument?.documentElement?.classList.toggle('light', isLight);
+    } catch (e) {}
+  }
+
   /** The lab landing page is the final chapter: keep its frame as tall as its content. */
   _initLab() {
     const frame = document.getElementById('lab-frame');
@@ -198,6 +232,10 @@ export class Narrative {
       } catch (e) { /* cross-origin: leave at default height */ }
     };
     frame.addEventListener('load', () => {
+      try {
+        const isLight = document.documentElement.classList.contains('light');
+        frame.contentDocument?.documentElement?.classList.toggle('light', isLight);
+      } catch (e) {}
       fit();
       try {
         new ResizeObserver(fit).observe(frame.contentDocument.body);

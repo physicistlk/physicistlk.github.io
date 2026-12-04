@@ -6,7 +6,7 @@
   <title>Neuromorphic Bioelectronics Lab (NBL) | Neuromorphic Bioelectronics &amp; Semiconductor Physics | NIT Calicut</title>
   <meta name="description" content="The Neuromorphic Bioelectronics Lab (NBL) at NIT Calicut, led by Dr. Lokesh Kumar: neuromorphic bioelectronics and semiconductor physics — synaptic transistors, OECT biosensors, printed electronics and green graphene.">
   <meta name="author" content="Dr. Lokesh Kumar">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Neuromorphic Bioelectronics Lab (NBL) — NIT Calicut">
   <meta property="og:description" content="Neuromorphic Bioelectronics &amp; Semiconductor Physics. Synaptic transistors, OECT biosensors, printed electronics.">
@@ -19,12 +19,14 @@
   <link rel="stylesheet" href="css/nbl.css">
   <script>
     (function () {
-      var isEmbed = /[?&]embed/.test(location.search);
-      if (isEmbed) {
-        document.documentElement.classList.add("embed");
-        return;
+      if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
+      try {
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("light");
       }
-      try { if (localStorage.getItem("nbl_theme") === "light") document.documentElement.classList.add("light"); } catch (e) {}
     })();
   </script>
 </head>

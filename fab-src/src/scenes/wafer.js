@@ -106,6 +106,15 @@ export function createWafer({ radius = 64, segments = 192 } = {}) {
 
   const state = { overlay, body, halo, group };
 
+  state.setLightMode = (isLight) => {
+    body.material.color.setHex(isLight ? 0x162231 : 0x090e15);
+    overlay.material.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    overlay.material.needsUpdate = true;
+    halo.material.color.setHex(isLight ? 0x0284c7 : 0x164e6a);
+    halo.material.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    halo.material.needsUpdate = true;
+  };
+
   /**
    * @param {number} p      global scroll progress
    * @param {number} reveal 0..1 overall visibility of the wafer

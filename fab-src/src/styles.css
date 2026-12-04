@@ -928,3 +928,177 @@ body.is-filming .hud-nav {
 .endlinks__enter:hover {
   text-decoration: underline;
 }
+
+/* ------------------------------------------- HUD theme toggle & Light Mode */
+.hud-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hud-nav__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.24);
+  background: rgba(17, 22, 33, 0.55);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.hud-nav__theme:hover,
+.hud-nav__theme:focus-visible {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.hud-nav__theme svg {
+  width: 1rem;
+  height: 1rem;
+}
+.hud-nav__theme .icon-moon { display: none; }
+.hud-nav__theme .icon-sun { display: block; }
+html.light .hud-nav__theme .icon-moon { display: block; }
+html.light .hud-nav__theme .icon-sun { display: none; }
+
+html.light {
+  --black: #f4f7fb;
+  --ink: #0f172a;
+  --dim: rgba(15, 23, 42, 0.76);
+  --faint: rgba(15, 23, 42, 0.52);
+  --cyan: #0284c7;
+  --emerald: #059669;
+  --violet: #7c3aed;
+  --amber: #d97706;
+  --hair: rgba(15, 23, 42, 0.14);
+}
+
+html.light .grain { opacity: 0.018; }
+
+html.light .vignette {
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(226, 232, 240, 0.55) 100%),
+    linear-gradient(to bottom, rgba(244, 247, 251, 0.72), transparent 20%, transparent 80%, rgba(244, 247, 251, 0.78)),
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px, 40px 40px;
+}
+
+html.light .hud-nav {
+  text-shadow: none;
+}
+html.light .hud-nav.is-over-lab {
+  background: rgba(248, 250, 252, 0.9);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+html.light .hud-nav__links a {
+  color: rgba(15, 23, 42, 0.84);
+}
+html.light .hud-nav__links a:hover,
+html.light .hud-nav__links a:focus-visible {
+  color: var(--cyan);
+  border-bottom-color: rgba(2, 132, 199, 0.6);
+}
+html.light .hud-nav__theme {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+}
+html.light .hud-nav__toggle {
+  border-color: rgba(15, 23, 42, 0.24);
+}
+html.light .hud-nav__mark svg {
+  stroke: #ffffff;
+}
+
+html.light .title-card__title {
+  background: linear-gradient(135deg, #0f172a 22%, #0284c7 68%, #059669);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html.light .title-card__subtitle {
+  color: rgba(15, 23, 42, 0.84);
+}
+html.light .title-card__hint-text {
+  color: rgba(15, 23, 42, 0.68);
+}
+html.light .title-card__cta {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(2, 132, 199, 0.38);
+}
+html.light .title-card__cta:hover,
+html.light .title-card__cta:focus-visible {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #059669);
+  border-color: transparent;
+}
+
+html.light .scene-label {
+  color: rgba(15, 23, 42, 0.65);
+  text-shadow: 0 1px 10px rgba(244, 247, 251, 0.9);
+}
+
+html.light .beat__text {
+  color: #0f172a;
+  text-shadow: 0 0 22px rgba(244, 247, 251, 0.95), 0 0 8px rgba(244, 247, 251, 0.9);
+}
+html.light .w--mono {
+  color: #0284c7;
+  border-bottom-color: rgba(2, 132, 199, 0.35);
+}
+
+html.light .endlinks__heading {
+  background: linear-gradient(135deg, #0f172a 25%, #0284c7 75%, #059669);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+html.light .endlinks__pill {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+html.light .endlinks__pill:hover,
+html.light .endlinks__pill:focus-visible {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #059669);
+  border-color: transparent;
+}
+
+html.light .menu {
+  background: rgba(248, 250, 252, 0.95);
+}
+html.light .menu__links a {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html.light .loader {
+  background: #f4f7fb;
+}
+html.light .loader__label {
+  color: rgba(15, 23, 42, 0.7);
+}
+html.light .loader__bar {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+html.light .lab-embed {
+  background: #f8fafc;
+  box-shadow: 0 -48px 90px #f4f7fb;
+}
+html.light .lab-embed iframe {
+  background: #f8fafc;
+}
+
+html.light .fab-top-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
