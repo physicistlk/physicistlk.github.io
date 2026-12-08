@@ -196,6 +196,13 @@
       patentsSection.style.display = visiblePatents > 0 ? '' : 'none';
     }
 
+    document.querySelectorAll('[data-year-group]').forEach(group => {
+      const anyVisible = Array.from(group.querySelectorAll('[data-pub-item]')).some(
+        c => c.style.display !== 'none'
+      );
+      group.style.display = anyVisible ? '' : 'none';
+    });
+
     const emptyEl = ensureEmptyState();
     if (emptyEl) {
       emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';

@@ -1,143 +1,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>NBL — Neuromorphic Bioelectronics Lab · Fabrication Story</title>
-  <meta name="description" content="A scroll-driven descent into the semiconductor world: lithography, etch and deposition, and the thin-film transistors, CMOS chips and biosensors they become.">
-  <meta name="author" content="Lokesh Kumar">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neuromorphic Bioelectronics Lab (NBL) | NIT Calicut</title>
+  <meta name="description" content="The Neuromorphic Bioelectronics Lab (NBL) at NIT Calicut, led by Dr. Lokesh Kumar: printed synaptic transistors, OECT biosensors, green graphene inks, and semiconductor device physics.">
+  <meta name="author" content="Dr. Lokesh Kumar">
+  <meta name="theme-color" content="#f8fafc">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NBL — Neuromorphic Bioelectronics Lab · Fabrication Story">
-  <meta property="og:description" content="Light, etch and layer — and the sensors they become. An interactive 3D narrative of charge, ions and atoms.">
-  <link rel="icon" href="fab-favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Neuromorphic Bioelectronics Lab (NBL) — NIT Calicut">
+  <meta property="og:description" content="Neuromorphic Bioelectronics &amp; Semiconductor Physics at NIT Calicut. Recruiting PhD/MSc students and welcoming research collaborations.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nbl.css">
   <script>
     (function () {
       try {
-        if (localStorage.getItem('nbl_theme') !== 'dark') {
-          document.documentElement.classList.add('light');
+        if (localStorage.getItem("nbl_theme") !== "dark") {
+          document.documentElement.classList.add("light");
         }
       } catch (e) {
-        document.documentElement.classList.add('light');
+        document.documentElement.classList.add("light");
       }
     })();
   </script>
-  <script type="module">
-/* The bundle is stored gzipped + base64; inflate it and import it in place. */
-(async () => {
-  const loader = document.getElementById('loader');
-  try {
-    const res = await fetch('./fab-assets/app.js.gz.b64');
-    if (!res.ok) throw new Error('bundle ' + res.status);
-    const b64 = (await res.text()).replace(/\s+/g, '');
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('this browser cannot decompress the bundle');
-    }
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const src = await new Response(stream).text();
-    await import(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
-  } catch (err) {
-    console.error('[cascade] boot failed', err);
-    if (loader) {
-      loader.innerHTML =
-        '<p class="loader__label">THIS EXPERIENCE NEEDS A CURRENT BROWSER</p>' +
-        '<p class="loader__pct">WebGL + ES2020</p>';
-    }
-  }
-})();
-</script>
-  <link rel="stylesheet" crossorigin href="./fab-assets/index-BBBzQiiu.css">
 </head>
-<body class="is-loading">
-  <a class="fab-skip-link" href="#lab">Skip 3D intro to NBL Lab</a>
-  <noscript><div class="noscript"><p>THIS 3D INTRO NEEDS JAVASCRIPT</p><p><a href="lab.html">Open Neuromorphic Bioelectronics Lab (NBL)</a> · <a href="research.html">Research</a> · <a href="publications.html">Publications</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a></p></div></noscript>
-  <!-- fixed 3D stage --------------------------------------------------- -->
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-  <!-- minimal navigation ------------------------------------------------ -->
-  <header class="hud-nav" id="hud-nav">
-    <a class="hud-nav__brand" href="index.html"><span class="hud-nav__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#050b14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>NBL · NEUROMORPHIC BIOELECTRONICS LAB</a>
-    <div class="hud-nav__right">
-      <nav class="hud-nav__links" aria-label="Primary">
-        <a href="about.html">About</a>
-        <a href="research.html">Research</a>
-        <a href="publications.html">Publications</a>
-        <a href="#lab">The Lab</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <button class="hud-nav__theme" id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-      <button class="hud-nav__toggle" id="menu-toggle" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span class="hud-nav__toggle-bar"></span>
-        <span class="hud-nav__toggle-bar"></span>
-      </button>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-icon"><span class="material-symbols-outlined">memory</span></div>
+        <div class="brand-text">
+          <span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span>
+          <span class="brand-affil">NIT Calicut · Department of Physics</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a class="nav-link" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="research.html">Research</a>
+          <a class="nav-link" href="publications.html">Publications</a>
+          <a class="nav-link" href="join.html">Join Us</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span class="material-symbols-outlined icon-dark">dark_mode</span>
+          <span class="material-symbols-outlined icon-light">light_mode</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="join.html">Join NBL</a>
+        <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open mobile menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- menu ------------------------------------------------------------- -->
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav class="menu__links" aria-label="Site">
-      <a href="about.html"><span class="menu__index">01</span> About</a>
-      <a href="research.html"><span class="menu__index">02</span> Research</a>
-      <a href="publications.html"><span class="menu__index">03</span> Publications</a>
-      <a href="#lab"><span class="menu__index">04</span> The Lab</a>
-      <a href="contact.html"><span class="menu__index">05</span> Contact</a>
-      <a href="assets/Lokesh_Kumar_CV.pdf"><span class="menu__index">06</span> Download CV</a>
-    </nav>
-    <p class="menu__foot">Neuromorphic Bioelectronics Lab (NBL) — Department of Physics, NIT Calicut</p>
+  <div class="mobile-menu" data-mobile-menu aria-hidden="true">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="join.html">Join Us</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn btn-primary" href="join.html">Join the Lab</a>
   </div>
 
-  <!-- title card -------------------------------------------------------- -->
-  <section class="title-card" id="title-card">
-    <p class="title-card__eyebrow" id="tc-eyebrow"></p>
-    <h1 class="title-card__title" id="tc-title"></h1>
-    <p class="title-card__subtitle" id="tc-subtitle"></p>
-    <div class="title-card__actions" id="tc-actions"></div>
-    <div class="title-card__hint" id="tc-hint">
-      <span class="title-card__hint-line"></span>
-      <span class="title-card__hint-text"></span>
+  <main id="main">
+    <!-- 1. HERO: Audience-first landing (Students + Collaborators) -->
+    <section class="hero">
+      <canvas class="hero-canvas" data-synapse-canvas aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.65rem">
+            <span class="badge">NIT Calicut · Department of Physics</span>
+            <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span>Recruiting PhD &amp; MSc students</span></div>
+          </div>
+          <h1 class="hero-wordmark">
+            <span class="text-gradient">NBL</span>
+            <span>Neuromorphic Bioelectronics Lab<br>for Neuromorphic Bioelectronics &amp; Semiconductor Physics</span>
+          </h1>
+          <p class="hero-lead" style="margin-top:1.25rem">
+            We fabricate <strong>printed artificial synapses</strong>, <strong>ultrasensitive OECT biosensors</strong>, and <strong>sustainable graphene electronics</strong> that operate below 2&nbsp;V and bridge semiconductor physics with biology.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="join.html">
+              <span class="material-symbols-outlined" style="font-size:1.15rem">school</span>
+              Join the lab
+            </a>
+            <a class="btn btn-outline" href="#capabilities">
+              <span class="material-symbols-outlined" style="font-size:1.15rem">handshake</span>
+              Collaborate with us
+            </a>
+            <a class="btn btn-outline" href="story.html">
+              <span class="material-symbols-outlined" style="font-size:1.15rem">play_circle</span>
+              3D Fab Story
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="portrait-card">
+            <img class="portrait-img" src="assets/profile.jpg" srcset="assets/profile-sm.jpg 400w, assets/profile.jpg 800w" sizes="(max-width: 768px) 288px, 384px" alt="Dr. Lokesh Kumar, Principal Investigator of NBL" width="800" height="1067" decoding="async">
+            <div class="portrait-info">
+              <h2 class="pi-name">Dr. Lokesh Kumar</h2>
+              <p class="pi-title">Principal Investigator · Asst. Professor (Grade II)</p>
+              <p class="pi-affil">
+                <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-2px;color:var(--accent-cyan)">school</span> PhD, Semiconductor Physics, IIT Bombay<br>
+                <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:-2px;color:var(--accent-cyan)">handshake</span> IGSTC collaborator · KIT, Germany
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-section">
+      <div class="container">
+        <div class="metrics-bar">
+          <div class="metric-item"><span class="metric-num">4</span><span class="metric-label">Granted Indian patents</span></div>
+          <div class="metric-item"><span class="metric-num">&lt;2<span class="accent">V</span></span><span class="metric-label">Low-voltage OECTs</span></div>
+          <div class="metric-item"><span class="metric-num">~24<span class="accent">nJ</span></span><span class="metric-label">Per synaptic event</span></div>
+          <div class="metric-item"><span class="metric-num">2026</span><span class="metric-label">Materials Horizons &amp; AMT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESEARCH THEMES -->
+    <section class="section section-alt" id="research-themes">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-subtitle">What We Work On</span>
+          <h2 class="section-title">Five research themes</h2>
+          <p class="section-desc">From charge transport in thin films to printed chips and wearable sensors that learn and listen.</p>
+        </div>
+        <div class="pillar-grid">
+          <a class="pillar" href="research.html#pillar-01">
+            <span class="material-symbols-outlined pillar-ic" style="color:var(--accent-cyan)">neurology</span>
+            <span class="pillar-num">01 · NEUROMORPHIC</span>
+            <h3>Synaptic transistors</h3>
+            <p>STDP, paired-pulse facilitation, and the Ebbinghaus forgetting curve in screen-printed OECTs at ~24&nbsp;nJ.</p>
+          </a>
+          <a class="pillar" href="research.html#pillar-02">
+            <span class="material-symbols-outlined pillar-ic" style="color:var(--accent-emerald)">biotech</span>
+            <span class="pillar-num">02 · BIOELECTRONICS</span>
+            <h3>OECT biosensors</h3>
+            <p>Protein-immobilised gates for phenolic water pollutants and DNA-binding proteins at sub-nanomolar levels.</p>
+          </a>
+          <a class="pillar" href="research.html#pillar-03">
+            <span class="material-symbols-outlined pillar-ic" style="color:var(--accent-amber)">recycling</span>
+            <span class="pillar-num">03 · GREEN MATERIALS</span>
+            <h3>Low-voltage rGO devices</h3>
+            <p>Photo-thermally reduced graphene oxide transistors gated by ion gels for sub-2&nbsp;V flexible electronics.</p>
+          </a>
+          <a class="pillar" href="research.html#pillar-04">
+            <span class="material-symbols-outlined pillar-ic" style="color:var(--accent-cyan)">sensors</span>
+            <span class="pillar-num">04 · SENSING</span>
+            <h3>Piezoresistive wearables</h3>
+            <p>RGO-CNT-melamine foam transducers for pulse, strain, and speech recognition with edge machine learning.</p>
+          </a>
+          <a class="pillar" href="research.html#pillar-05">
+            <span class="material-symbols-outlined pillar-ic" style="color:var(--accent-emerald)">watch</span>
+            <span class="pillar-num">05 · GRAPHENE INKS</span>
+            <h3>Printable graphene inks</h3>
+            <p>Microwave-assisted green graphene synthesis and rheological engineering for flexible wearable devices.</p>
+          </a>
+        </div>
+        <div style="text-align:center;margin-top:2rem">
+          <a class="btn btn-outline" href="research.html">Explore all research projects &amp; figures <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED PUBLICATIONS & RECENT NEWS -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-subtitle">Selected Output &amp; News</span>
+          <h2 class="section-title">Selected publications &amp; recent milestones</h2>
+          <p class="section-desc">Recent peer-reviewed papers and granted intellectual property from NBL.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" style="border-left:4px solid var(--accent-emerald)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem"><span class="badge">Materials Horizons</span><span class="badge badge-emerald">2026</span></div>
+            <h3 style="font-size:1.08rem;line-height:1.4;margin-bottom:0.5rem">Sustainable Microwave-Assisted Synthesis and Rheological Engineering of Screen-Printable Graphene Ink for Flexible Wearable Devices</h3>
+            <p class="pub-authors"><strong>L. Kumar</strong>, D. Anadkat, R. Wadhwa, K. Pawar, D. Gupta</p>
+            <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+              <a class="pub-btn" href="https://doi.org/10.1039/D6MH01891B" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI</a>
+              <a class="pub-btn" href="publications.html"><span class="material-symbols-outlined" style="font-size:1rem">article</span> Citation</a>
+            </div>
+          </article>
+
+          <article class="card" style="border-left:4px solid var(--accent-cyan)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem"><span class="badge">Applied Materials Today</span><span class="badge badge-emerald">2026</span></div>
+            <h3 style="font-size:1.08rem;line-height:1.4;margin-bottom:0.5rem">Bio-Realistic Emulation of Complex Synaptic Plasticity and Logic via a Fully Screen-Printed Flexible Neuromorphic Transistor</h3>
+            <p class="pub-authors"><strong>L. Kumar</strong>, S. Kurup, B. B. Bhatt, D. Gupta</p>
+            <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+              <a class="pub-btn" href="publications.html"><span class="material-symbols-outlined" style="font-size:1rem">article</span> Full details</a>
+              <a class="pub-btn" href="https://scholar.google.com/citations?user=B5zMjo4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" style="font-size:1rem">school</span> Scholar</a>
+            </div>
+          </article>
+
+          <article class="card" style="border-left:4px solid var(--accent-amber)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem"><span class="badge badge-amber">Carbon · IF 11.6</span><span class="badge">2025</span></div>
+            <h3 style="font-size:1.08rem;line-height:1.4;margin-bottom:0.5rem">Low Voltage Photo-Thermally Reduced Graphene Oxide Transistor Device Based on Ion Gel Dielectric</h3>
+            <p class="pub-authors"><strong>L. Kumar</strong>, B. B. Bhatt, D. Gupta · <em>Vol. 247, 120946</em></p>
+            <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+              <a class="pub-btn" href="https://doi.org/10.1016/j.carbon.2025.120946" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI</a>
+              <a class="pub-btn" href="publications.html#patents"><span class="material-symbols-outlined" style="font-size:1rem">verified</span> 4 Patents</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Recent News Strip -->
+        <div class="news-strip">
+          <div class="news-strip__label"><span class="material-symbols-outlined" style="font-size:1.1rem">campaign</span> Recent News</div>
+          <ul class="news-list">
+            <li><span class="news-date">2026</span> Paper accepted in <strong>Materials Horizons</strong> (RSC) on microwave-assisted screen-printable graphene inks for wearables.</li>
+            <li><span class="news-date">Jul 2026</span> <strong>Indian Patent No. 596620</strong> granted for microwave-assisted green graphite-to-graphene synthesis.</li>
+            <li><span class="news-date">Apr 2026</span> Paper accepted in <strong>Applied Materials Today</strong> &amp; <strong>Indian Patent No. 586571</strong> granted for low-voltage rGO transistors.</li>
+          </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:1.75rem;display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="publications.html">All publications &amp; granted patents <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span></a>
+          <a class="btn btn-outline" href="https://orcid.org/0000-0001-7667-8422" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a class="btn btn-outline" href="https://scholar.google.com/citations?user=B5zMjo4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPABILITIES & EQUIPMENT (for Collaborators) -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-subtitle">For Collaborators &amp; Industry</span>
+          <h2 class="section-title">Capabilities &amp; equipment</h2>
+          <p class="section-desc">What NBL can fabricate, print, and measure — and the kinds of joint projects we welcome.</p>
+        </div>
+
+        <div class="grid-4" style="gap:1.25rem;margin-bottom:2.25rem">
+          <div class="card">
+            <span class="material-symbols-outlined" style="font-size:1.85rem;color:var(--accent-cyan);margin-bottom:0.6rem">precision_manufacturing</span>
+            <h3 style="font-size:1.08rem;margin-bottom:0.5rem">Fabrication Techniques</h3>
+            <ul class="cap-list">
+              <li>UV photolithography (SUSS MJB4)</li>
+              <li>E-beam metal evaporation</li>
+              <li>Plasma surface etching (Nordson AP-300)</li>
+              <li>Screen, inkjet &amp; aerosol-jet printing</li>
+              <li>Microwave green 2D synthesis</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="material-symbols-outlined" style="font-size:1.85rem;color:var(--accent-emerald);margin-bottom:0.6rem">memory</span>
+            <h3 style="font-size:1.08rem;margin-bottom:0.5rem">Devices &amp; Platforms</h3>
+            <ul class="cap-list">
+              <li>Organic electrochemical transistors (OECTs)</li>
+              <li>Artificial synaptic thin-film transistors</li>
+              <li>Oxide semiconductors (ZnO, IGZO)</li>
+              <li>Enzyme &amp; protein biosensors</li>
+              <li>Flexible wearable strain/pulse sensors</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="material-symbols-outlined" style="font-size:1.85rem;color:var(--accent-amber);margin-bottom:0.6rem">analytics</span>
+            <h3 style="font-size:1.08rem;margin-bottom:0.5rem">Characterization Tools</h3>
+            <ul class="cap-list">
+              <li>Keithley 4200-SCS (DC I–V, C–V, pulsed)</li>
+              <li>Synaptic plasticity &amp; endurance testing</li>
+              <li>Low-frequency electrical noise analysis</li>
+              <li>SEM, AFM, XRD &amp; stylus profilometry</li>
+              <li>Ink rheology &amp; drop visualization</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="material-symbols-outlined" style="font-size:1.85rem;color:var(--accent-violet);margin-bottom:0.6rem">handshake</span>
+            <h3 style="font-size:1.08rem;margin-bottom:0.5rem">Joint Work We Consider</h3>
+            <ul class="cap-list">
+              <li>Printed biosensors for water &amp; health</li>
+              <li>Neuromorphic edge-AI hardware demos</li>
+              <li>Sustainable 2D ink formulation &amp; scale-up</li>
+              <li>Joint national &amp; international grants</li>
+              <li>Device benchmarking &amp; student exchange</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:center">
+          <a class="btn btn-outline" href="contact.html#collaborate">Propose a collaboration <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GROUP & LOCATION -->
+    <section class="section" id="group">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-subtitle">People &amp; Place</span>
+          <h2 class="section-title">The group &amp; where to find us</h2>
+          <p class="section-desc">An active experimental semiconductor physics group at the National Institute of Technology Calicut.</p>
+        </div>
+
+        <div class="grid-2" style="gap:1.75rem;align-items:stretch">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem">
+            <div>
+              <span class="badge" style="margin-bottom:0.75rem">Lab Team</span>
+              <h3 style="font-size:1.25rem;margin-bottom:0.5rem">Principal Investigator &amp; Researchers</h3>
+              <p style="color:var(--text-secondary);line-height:1.65;margin-bottom:1rem">
+                Led by <strong>Dr. Lokesh Kumar</strong> (Assistant Professor, Department of Physics; PhD IIT Bombay; MSc IIT Roorkee; BSc St. Stephen's College). NBL brings together PhD scholars, MSc dissertation students, and undergraduate researchers working hands-on across cleanroom fabrication, printing, and electrical characterization.
+              </p>
+              <div class="tag-cloud">
+                <span class="tag">PhD Scholars</span>
+                <span class="tag">MSc Thesis Students</span>
+                <span class="tag">UG Project Fellows</span>
+                <span class="tag">KIT Germany (IGSTC)</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <a class="btn btn-outline btn-sm" href="about.html">PI Biography &amp; CV</a>
+              <a class="btn btn-primary btn-sm" href="join.html">Open Student Positions</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem">
+            <div>
+              <span class="badge badge-emerald" style="margin-bottom:0.75rem">Location</span>
+              <h3 style="font-size:1.25rem;margin-bottom:0.5rem">Department of Physics, NIT Calicut</h3>
+              <p style="color:var(--text-secondary);line-height:1.65;margin-bottom:0.85rem">
+                National Institute of Technology Calicut<br>
+                NIT Campus P.O., Kozhikode – 673601, Kerala, India.
+              </p>
+              <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin:0">
+                <strong>How to reach:</strong> ~22&nbsp;km northeast of Kozhikode Railway Station (CLT) and ~30&nbsp;km from Calicut International Airport (CCJ), directly along NH&nbsp;766 (Chathamangalam / Kattangal).
+              </p>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <a class="btn btn-outline btn-sm" href="https://maps.google.com/?q=Department+of+Physics+NIT+Calicut" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" style="font-size:1rem">location_on</span> Google Maps</a>
+              <a class="btn btn-outline btn-sm" href="contact.html">Contact &amp; Inquiry</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OPTIONAL 3D FABRICATION STORY -->
+    <section class="section section-alt" id="fab-story">
+      <div class="container">
+        <div class="experience-card">
+          <div>
+            <span class="section-subtitle">Interactive 3D Feature</span>
+            <h2 class="section-title" style="font-size:2rem">Explore the fabrication story</h2>
+            <p style="color:var(--text-secondary);line-height:1.7">
+              Curious how light, etch, and thin-film layers turn a silicon wafer into synaptic transistors and biosensors? Step inside our optional scroll-driven 3D visualization — including UV lithography and chip formation right in your browser.
+            </p>
+            <div class="ticker">
+              <span class="tag">UV Lithography</span><span class="tag">Silicon Wafer</span><span class="tag">OECT Channel</span><span class="tag">Biosensing</span>
+            </div>
+            <div style="margin-top:1.5rem">
+              <a class="btn btn-primary" href="story.html">Launch 3D Fabrication Story <span class="material-symbols-outlined" style="font-size:1.15rem">arrow_forward</span></a>
+            </div>
+          </div>
+          <div class="exp-visual"><canvas data-synapse-canvas data-density="dense" aria-hidden="true"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT WITH SEPARATE SUBJECT LINES -->
+    <section class="section" id="contact-paths">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-subtitle">Get in Touch</span>
+          <h2 class="section-title">Reach the right inbox directly</h2>
+          <p class="section-desc">Use the suggested subject line below so your message is routed quickly. I read every email personally and typically reply within a week.</p>
+        </div>
+
+        <div class="grid-2" style="gap:1.5rem">
+          <div class="card" style="border-top:3px solid var(--accent-cyan)">
+            <span class="badge" style="margin-bottom:0.75rem">Prospective Students</span>
+            <h3 style="font-size:1.2rem;margin-bottom:0.5rem">PhD, MSc Projects &amp; Internships</h3>
+            <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.6;margin-bottom:0.75rem">
+              Attach a 1-page CV, mention the research theme that excites you, and include your GATE/NET score (for PhD) or preferred dates (for projects/internships).
+            </p>
+            <p class="font-mono" style="font-size:0.78rem;color:var(--accent-cyan);margin-bottom:1.15rem">
+              Subject: [NBL Application] PhD/MSc/Intern — Your Name
+            </p>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Application%5D%20PhD%2FMSc%2FIntern%20-%20Your%20Name"><span class="material-symbols-outlined" style="font-size:1rem">mail</span> Email Application</a>
+              <a class="btn btn-outline btn-sm" href="join.html">Full Student Guide</a>
+            </div>
+          </div>
+
+          <div class="card" style="border-top:3px solid var(--accent-emerald)">
+            <span class="badge badge-emerald" style="margin-bottom:0.75rem">Collaborators &amp; Industry</span>
+            <h3 style="font-size:1.2rem;margin-bottom:0.5rem">Joint Research, Grants &amp; Testing</h3>
+            <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.6;margin-bottom:0.75rem">
+              Interested in printed biosensors, neuromorphic hardware, green graphene inks, or joint proposals? Send a brief outline or use our online inquiry form.
+            </p>
+            <p class="font-mono" style="font-size:0.78rem;color:var(--accent-emerald);margin-bottom:1.15rem">
+              Subject: [NBL Collaboration] Topic — Your Institution
+            </p>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <a class="btn btn-primary btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Collaboration%5D%20Topic%20-%20Your%20Institution"><span class="material-symbols-outlined" style="font-size:1rem">mail</span> Email Collaboration</a>
+              <a class="btn btn-outline btn-sm" href="contact.html#inquiry">Online Inquiry Form</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:0.5rem"><div class="brand-icon" style="width:1.85rem;height:1.85rem"><span class="material-symbols-outlined" style="font-size:1.15rem">memory</span></div><span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span></div>
+          <p class="footer-brand-desc">Department of Physics, National Institute of Technology Calicut<br>Kozhikode – 673601, Kerala, India.<br>Led by Dr. Lokesh Kumar (PhD, IIT Bombay).</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications &amp; Patents</a></li>
+            <li><a href="join.html">Join the Lab</a></li>
+            <li><a href="about.html">About PI</a></li>
+            <li><a href="story.html">3D Fabrication Story</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Academic Profiles</h4>
+          <ul class="footer-links">
+            <li><a href="https://scholar.google.com/citations?user=B5zMjo4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0001-7667-8422" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://www.linkedin.com/in/lokesh-kumar-phd-09920079" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://nitc.ac.in/department/physics/faculty-and-staff/faculty/5566ed19-19e4-4a1f-b4d2-89456e2442d5" target="_blank" rel="noopener noreferrer">NITC Faculty Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Neuromorphic Bioelectronics Lab (NBL) · Dr. Lokesh Kumar</p><p class="font-mono">NIT Calicut · Department of Physics</p></div>
     </div>
-  </section>
+  </footer>
 
-  <!-- scene label ------------------------------------------------------- -->
-  <div class="scene-label" id="scene-label"><span></span></div>
-
-  <!-- chapter rail ------------------------------------------------------ -->
-  <nav class="chapter-rail" id="chapter-rail" aria-hidden="true">
-    <span class="chapter-rail__track"><i class="chapter-rail__fill"></i></span>
-  </nav>
-
-  <!-- overlays ---------------------------------------------------------- -->
-  <div class="overlay" id="overlay"></div>
-
-  <!-- loader ------------------------------------------------------------ -->
-  <div class="loader" id="loader">
-    <div class="loader__ring"></div>
-    <p class="loader__label">CALIBRATING FAB OPTICS</p>
-    <div class="loader__bar"><i id="loader-fill"></i></div>
-    <p class="loader__pct" id="loader-pct">0%</p>
-  </div>
-
-  <!-- scroll runway ----------------------------------------------------- -->
-  <div class="runway" id="runway"></div>
-
-  <!-- the lab: the current NBL landing page, as the last chapter of the film -->
-  <section class="lab-embed" id="lab" aria-label="Neuromorphic Bioelectronics Lab">
-    <iframe id="lab-frame" src="lab.html?embed=1" title="Neuromorphic Bioelectronics Lab (NBL)" scrolling="no"></iframe>
-  </section>
-
-  <button class="fab-top-btn" id="fab-top-btn" type="button" aria-label="Back to top">↑ Top</button>
-
+  <script src="js/nbl.js" defer></script>
 </body>
 </html>

@@ -10,8 +10,8 @@ export const TITLE_CARD = {
   subtitle: 'Neuromorphic Bioelectronics Lab — light, etch and layer, and the sensors they become.',
   hint: 'SCROLL TO DESCEND',
   ctas: [
-    { href: 'research.html', label: 'Research' },
-    { href: '#lab', label: 'Enter the lab' },
+    { href: 'join.html', label: 'Join the Lab' },
+    { href: 'index.html', label: '← Back to NBL Home' },
   ],
 };
 
