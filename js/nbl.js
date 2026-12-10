@@ -11,20 +11,26 @@
   const root = document.documentElement;
 
   function initTheme() {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme === 'dark') {
-      root.classList.remove('light');
-    } else {
-      root.classList.add('light');
-    }
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.classList.toggle('light', !dark);
+    syncThemeButtons();
+  }
+  function syncThemeButtons() {
+    const isLight = root.classList.contains('light');
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      btn.setAttribute('aria-pressed', isLight ? 'false' : 'true');
+    });
   }
   initTheme();
 
   document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
       const isLight = root.classList.toggle('light');
-      localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
-      showToast(isLight ? 'Switched to Light mode' : 'Switched to Dark mode');
+      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+      syncThemeButtons();
     });
   });
 
@@ -33,18 +39,34 @@
   const mobileMenu = document.querySelector('[data-mobile-menu]');
 
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      mobileMenu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-    });
+    function setMenu(open, returnFocus) {
+      mobileMenu.classList.toggle('open', open);
+      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) mobileMenu.removeAttribute('inert'); else mobileMenu.setAttribute('inert', '');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', open ? 'Close mobile menu' : 'Open mobile menu');
+      if (open) {
+        const first = mobileMenu.querySelector('a');
+        if (first) first.focus();
+      } else if (returnFocus) {
+        menuToggle.focus();
+      }
+    }
+    setMenu(false, false);
+
+    menuToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open'), true));
 
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-      });
+      link.addEventListener('click', () => setMenu(false, false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) setMenu(false, true);
+    });
+
+    // Close if the viewport grows past the mobile breakpoint
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+      if (e.matches) setMenu(false, false);
     });
   }
 
@@ -82,12 +104,21 @@
     if (!container) {
       container = document.createElement('div');
       container.className = 'toast-container';
+      container.setAttribute('role', 'status');
+      container.setAttribute('aria-live', 'polite');
       document.body.appendChild(container);
     }
 
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span class="material-symbols-outlined" style="font-size:1.1rem;color:var(--accent-cyan)">check_circle</span> <span>${message}</span>`;
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.style.cssText = 'font-size:1.1rem;color:var(--accent-cyan)';
+    icon.textContent = 'check_circle';
+    const text = document.createElement('span');
+    text.textContent = message;
+    toast.append(icon, ' ', text);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -105,18 +136,29 @@
   const modalCaption = document.querySelector('[data-modal-caption]');
   const modalClose = document.querySelector('[data-modal-close]');
 
+  let lastFocus = null;
+
   function openModal(src, caption) {
     if (!modal) return;
+    lastFocus = document.activeElement;
     if (modalImg) modalImg.src = src;
     if (modalCaption) modalCaption.textContent = caption;
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', caption || 'Figure viewer');
     document.body.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
   }
 
   function closeModal() {
     if (!modal) return;
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
   }
 
   if (modalClose) {
@@ -127,18 +169,30 @@
       if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') {
+        // Only one focusable control (close button): keep focus on it
+        e.preventDefault();
+        if (modalClose) modalClose.focus();
       }
     });
   }
 
   document.querySelectorAll('[data-zoomable]').forEach(item => {
-    item.addEventListener('click', () => {
+    const activate = () => {
       const img = item.querySelector('img');
       const caption = item.getAttribute('data-caption') || (img ? img.alt : '');
       if (img) openModal(img.src, caption);
-    });
+    };
+    if (!item.matches('button, a')) {
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    }
+    item.addEventListener('click', activate);
   });
 
   // --- Publication & Patent Filter & Search ---
@@ -254,6 +308,19 @@
     });
   });
 
+  // --- Copy email ---
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const addr = btn.getAttribute('data-copy-email');
+      const done = () => showToast('Email address copied: ' + addr);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done).catch(() => showToast('Could not copy. Address: ' + addr));
+      } else {
+        showToast('Address: ' + addr);
+      }
+    });
+  });
+
   // --- Contact Form Helper ---
   const contactForm = document.querySelector('[data-contact-form]');
   if (contactForm) {
@@ -349,12 +416,18 @@
       if (!reduce) requestAnimationFrame(frame);
     }
 
+    var onScreen = true;
+    function sync() {
+      var should = onScreen && !document.hidden;
+      if (should && !running) { running = true; if (!reduce) requestAnimationFrame(frame); }
+      else if (!should) running = false;
+    }
     resize();
     window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', function () {
-      running = !document.hidden;
-      if (running && !reduce) requestAnimationFrame(frame);
-    });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; sync(); }).observe(cv);
+    }
     frame();
   });
 })();

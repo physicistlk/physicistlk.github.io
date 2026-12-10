@@ -1,6 +1,6 @@
 # The Channel — source
 
-The front page of [physicistlk.github.io](https://physicistlk.github.io/): a
+The fab story at [physicistlk.github.io/story.html](https://physicistlk.github.io/story.html): a
 scroll-driven 3D narrative set inside a semiconductor fabrication facility.
 Vite + Three.js, no runtime CDN dependency.
 

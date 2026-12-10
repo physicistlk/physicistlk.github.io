@@ -10,21 +10,21 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Join the Neuromorphic Bioelectronics Lab (NBL) — NIT Calicut">
   <meta property="og:description" content="Currently recruiting PhD scholars, MSc thesis students, and research interns in printed neuromorphic transistors, OECT biosensors, and graphene inks.">
-  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:image" content="https://physicistlk.github.io/assets/og-card.jpg">
+  <meta name="twitter:image" content="https://physicistlk.github.io/assets/og-card.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=analytics,arrow_forward,arrow_upward,article,badge,biotech,campaign,check_circle,close,content_copy,dark_mode,domain,filter_center_focus,format_quote,grain,group,handshake,home,light_mode,link,location_on,mail,memory,menu,neurology,open_in_new,play_circle,precision_manufacturing,print,recycling,school,search,send,sensors,spray,terminal,verified,view_in_ar,watch,zoom_in&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/nbl.css">
   <script>
     (function () {
+      var c = document.documentElement.classList, d = false;
       try {
-        if (localStorage.getItem("nbl_theme") !== "dark") {
-          document.documentElement.classList.add("light");
-        }
-      } catch (e) {
-        document.documentElement.classList.add("light");
-      }
+        var s = localStorage.getItem("nbl_theme");
+        d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch (e) {}
+      if (!d) c.add("light");
     })();
   </script>
 </head>
@@ -87,7 +87,7 @@
           We are looking for curious, hands-on students who want to build real semiconductor and bioelectronic devices — from formulating inks and running cleanroom lithography to testing artificial synapses and biosensors.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.85rem">
-          <a class="btn btn-primary" href="#how-to-apply"><span class="material-symbols-outlined" style="font-size:1.1rem">mail</span> How to Apply</a>
+          <a class="btn btn-primary" href="#how-to-apply"><span class="material-symbols-outlined icon-md">mail</span> How to Apply</a>
           <a class="btn btn-outline" href="#example-projects">Example Projects</a>
           <a class="btn btn-outline" href="about.html">Meet the Supervisor</a>
         </div>
@@ -106,28 +106,28 @@
           <article class="card" style="border-top:3px solid var(--accent-cyan)">
             <span class="badge" style="margin-bottom:0.7rem">Open</span>
             <h3 style="font-size:1.12rem;margin-bottom:0.45rem">PhD Scholars</h3>
-            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin:0">
+            <p class="card-text">
               Full-time doctoral research through NIT Calicut admissions. Candidates with <strong>CSIR-UGC NET (JRF)</strong>, <strong>GATE</strong>, or <strong>INSPIRE</strong> in Physics, Materials Science, or ECE are strongly encouraged to write ahead of admission cycles.
             </p>
           </article>
           <article class="card" style="border-top:3px solid var(--accent-emerald)">
             <span class="badge badge-emerald" style="margin-bottom:0.7rem">Open</span>
             <h3 style="font-size:1.12rem;margin-bottom:0.45rem">MSc Dissertations</h3>
-            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin:0">
+            <p class="card-text">
               Semester or year-long master's projects (NITC and visiting MSc students) in device fabrication, OECT characterization, ink formulation, or Python-based synaptic/sensor modeling.
             </p>
           </article>
           <article class="card" style="border-top:3px solid var(--accent-amber)">
             <span class="badge badge-amber" style="margin-bottom:0.7rem">Open</span>
             <h3 style="font-size:1.12rem;margin-bottom:0.45rem">BTech / UG Projects</h3>
-            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin:0">
+            <p class="card-text">
               Final-year or minor projects combining printed electronics, microcontroller/DAQ readout circuits, wearable sensors, or lightweight ML classification of physiological signals.
             </p>
           </article>
           <article class="card" style="border-top:3px solid var(--accent-violet)">
             <span class="badge" style="margin-bottom:0.7rem">Seasonal</span>
             <h3 style="font-size:1.12rem;margin-bottom:0.45rem">Summer Internships</h3>
-            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin:0">
+            <p class="card-text">
               6–8 week summer or winter lab internships for motivated undergraduate and master's students. Apply 2–3 months before your intended start date.
             </p>
           </article>
@@ -218,8 +218,8 @@
               </p>
             </div>
 
-            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-              <a class="btn btn-primary" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Application%5D%20PhD%2FMSc%2FIntern%20-%20Your%20Name"><span class="material-symbols-outlined" style="font-size:1.1rem">send</span> Email Dr. Lokesh Kumar</a>
+            <div class="u-row">
+              <a class="btn btn-primary" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Application%5D%20PhD%2FMSc%2FIntern%20-%20Your%20Name"><span class="material-symbols-outlined icon-md">send</span> Email Dr. Lokesh Kumar</a>
               <a class="btn btn-outline" href="contact.html#inquiry">Or Use Online Form</a>
             </div>
           </div>
@@ -234,7 +234,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="brand" style="margin-bottom:0.5rem"><div class="brand-icon" style="width:1.85rem;height:1.85rem"><span class="material-symbols-outlined" style="font-size:1.15rem">memory</span></div><span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span></div>
+          <div class="brand" style="margin-bottom:0.5rem"><div class="brand-icon" style="width:1.85rem;height:1.85rem"><span class="material-symbols-outlined icon-md">memory</span></div><span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span></div>
           <p class="footer-brand-desc">Department of Physics, National Institute of Technology Calicut<br>Kozhikode – 673601, Kerala, India.<br>Led by Dr. Lokesh Kumar (PhD, IIT Bombay).</p>
         </div>
         <div>

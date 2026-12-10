@@ -1710,3 +1710,72 @@ html.embed .hero { padding-top: 6rem; }
   margin: 0 0 1.15rem;
   border-bottom: 1px solid var(--border);
 }
+
+/* ==========================================================
+   UX pass: focus, motion, quiet link, utilities
+   ========================================================== */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.btn:focus-visible, .icon-btn:focus-visible, .pub-btn:focus-visible, .nav-link:focus-visible {
+  outline-offset: 2px;
+}
+.search-input:focus-visible { outline: none; }
+.search-box:focus-within, .search-wrap:focus-within {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+.form-input:focus-visible, .form-textarea:focus-visible { outline: none; }
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.35rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.link-quiet:hover { color: var(--accent-cyan); text-decoration-color: currentColor; }
+
+.mobile-menu:not(.open) { visibility: hidden; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse-dot { animation: none !important; }
+}
+
+/* Utilities that replace the most repeated inline styles */
+.u-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.u-center { text-align: center; }
+.u-icon-sm { font-size: 1.1rem; }
+.material-symbols-outlined.icon-sm { font-size: 1rem; }
+.material-symbols-outlined.icon-md { font-size: 1.15rem; }
+.card-text { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+
+/* Keep icon ligature text from widening layout while the icon font loads (or if it fails) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Narrow phones: the header CTA lives in the mobile menu instead, so the bar never overflows */
+@media (max-width: 560px) {
+  .nav-actions > .btn { display: none; }
+  .brand-affil { display: none; }
+}

@@ -12,21 +12,22 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research Thrusts | Neuromorphic Bioelectronics Lab">
   <meta property="og:description" content="Four core research thrusts spanning artificial synapses, OECT biosensing, green graphene synthesis, and cleanroom nanofabrication.">
-  <meta property="og:image" content="assets/lab.jpg">
+  <meta property="og:image" content="https://physicistlk.github.io/assets/og-card.jpg">
+  <meta name="twitter:image" content="https://physicistlk.github.io/assets/og-card.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=analytics,arrow_forward,arrow_upward,article,badge,biotech,campaign,check_circle,close,content_copy,dark_mode,domain,filter_center_focus,format_quote,grain,group,handshake,home,light_mode,link,location_on,mail,memory,menu,neurology,open_in_new,play_circle,precision_manufacturing,print,recycling,school,search,send,sensors,spray,terminal,verified,view_in_ar,watch,zoom_in&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/nbl.css">
 
   <script>
     (function () {
       if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        if (localStorage.getItem("nbl_theme") !== "dark") {
-          document.documentElement.classList.add("light");
-        }
+        var s = localStorage.getItem("nbl_theme");
+        var dark = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (!dark) document.documentElement.classList.add("light");
       } catch (e) {
         document.documentElement.classList.add("light");
       }
@@ -90,7 +91,7 @@
     <section class="section" style="padding-top:2.5rem;padding-bottom:2rem">
       <div class="container">
         <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);margin-bottom:2.5rem;box-shadow:var(--shadow-lg);position:relative">
-          <img src="assets/lab.jpg" alt="Experimental Semiconductor Laboratory at NIT Calicut" style="width:100%;height:clamp(14rem,28vw,24rem);object-fit:cover;object-position:center">
+          <img src="assets/lab.jpg" srcset="assets/lab-sm.jpg 800w, assets/lab.jpg 1376w" sizes="(max-width: 1100px) 100vw, 1100px" width="1376" height="768" loading="lazy" decoding="async" alt="Experimental Semiconductor Laboratory at NIT Calicut" style="width:100%;height:clamp(14rem,28vw,24rem);object-fit:cover;object-position:center">
           <div style="position:absolute;bottom:0;left:0;width:100%;background:linear-gradient(to top, rgba(9,11,16,0.95), transparent);padding:2rem 2rem 1.25rem">
             <span class="badge badge-emerald">Active Nanofabrication &amp; Characterization</span>
           </div>
@@ -118,7 +119,7 @@
           <div class="thrust-media" data-zoomable data-caption="Screen-Printed OECTs for Bio-Realistic Synaptic Plasticity — Applied Materials Today (2026)">
             <img src="assets/research/ga-01-printed-neuromorphic-oect.webp" alt="Graphical abstract for Neuromorphic Synaptic OECT" loading="lazy" decoding="async">
             <div class="zoom-overlay">
-              <span class="material-symbols-outlined" style="font-size:1rem">zoom_in</span> Click to Zoom
+              <span class="material-symbols-outlined icon-sm">zoom_in</span> Click to Zoom
             </div>
           </div>
           <div class="thrust-content">
@@ -164,7 +165,7 @@
           <div class="thrust-media" data-zoomable data-caption="Ultrasensitive Detection of Aromatic Water Pollutants — Chemical Science (2024)">
             <img src="assets/research/ga-03-oect-water-pollutant-sensor.webp" alt="Graphical abstract for Water Pollutant OECT Biosensor" loading="lazy" decoding="async">
             <div class="zoom-overlay">
-              <span class="material-symbols-outlined" style="font-size:1rem">zoom_in</span> Click to Zoom
+              <span class="material-symbols-outlined icon-sm">zoom_in</span> Click to Zoom
             </div>
           </div>
         </article>
@@ -174,7 +175,7 @@
           <div class="thrust-media" data-zoomable data-caption="Low Voltage Photo-Thermally Reduced Graphene Oxide Transistor Devices — Carbon (2025)">
             <img src="assets/research/ga-02-photothermal-rgo-transistor.webp" alt="Graphical abstract for Photo-thermal rGO Transistor" loading="lazy" decoding="async">
             <div class="zoom-overlay">
-              <span class="material-symbols-outlined" style="font-size:1rem">zoom_in</span> Click to Zoom
+              <span class="material-symbols-outlined icon-sm">zoom_in</span> Click to Zoom
             </div>
           </div>
           <div class="thrust-content">
@@ -220,7 +221,7 @@
           <div class="thrust-media" data-zoomable data-caption="Porous Conductive Composite Transducers for Biomedical Sensing">
             <img src="assets/research/ga-04-phd-oect-neuromorphic.webp" alt="Graphical abstract for Piezoresistive Transistor Device" loading="lazy" decoding="async">
             <div class="zoom-overlay">
-              <span class="material-symbols-outlined" style="font-size:1rem">zoom_in</span> Click to Zoom
+              <span class="material-symbols-outlined icon-sm">zoom_in</span> Click to Zoom
             </div>
           </div>
         </article>
@@ -230,7 +231,7 @@
           <div class="thrust-media" data-zoomable data-caption="Sustainable Microwave-Assisted Synthesis and Rheological Engineering of Screen-Printable Graphene Ink for Flexible Wearable Devices — Materials Horizons (2026)">
             <img src="assets/research/ga-05-graphene-ink-wearables.svg" alt="Placeholder graphical abstract for Screen-Printable Graphene Ink for Flexible Wearable Devices" loading="lazy" decoding="async">
             <div class="zoom-overlay">
-              <span class="material-symbols-outlined" style="font-size:1rem">zoom_in</span> Click to Zoom
+              <span class="material-symbols-outlined icon-sm">zoom_in</span> Click to Zoom
             </div>
           </div>
           <div class="thrust-content">
@@ -355,7 +356,7 @@
         <span class="material-symbols-outlined">close</span>
       </button>
       <div class="modal-body">
-        <img class="modal-img" data-modal-img src="" alt="Zoomed schematic">
+        <img class="modal-img" data-modal-img src="" alt="Zoomed schematic" decoding="async">
         <p class="modal-caption" data-modal-caption></p>
       </div>
     </div>
@@ -373,7 +374,7 @@
         <div>
           <div class="brand" style="margin-bottom:0.5rem">
             <div class="brand-icon" style="width:1.85rem;height:1.85rem;font-size:1rem">
-              <span class="material-symbols-outlined" style="font-size:1.15rem">memory</span>
+              <span class="material-symbols-outlined icon-md">memory</span>
             </div>
             <span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span>
           </div>

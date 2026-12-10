@@ -12,21 +12,22 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact & Join | Neuromorphic Bioelectronics Lab">
   <meta property="og:description" content="Collaborations, PhD openings, and laboratory inquiries at the Department of Physics, NIT Calicut.">
-  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:image" content="https://physicistlk.github.io/assets/og-card.jpg">
+  <meta name="twitter:image" content="https://physicistlk.github.io/assets/og-card.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=analytics,arrow_forward,arrow_upward,article,badge,biotech,campaign,check_circle,close,content_copy,dark_mode,domain,filter_center_focus,format_quote,grain,group,handshake,home,light_mode,link,location_on,mail,memory,menu,neurology,open_in_new,play_circle,precision_manufacturing,print,recycling,school,search,send,sensors,spray,terminal,verified,view_in_ar,watch,zoom_in&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/nbl.css">
 
   <script>
     (function () {
       if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        if (localStorage.getItem("nbl_theme") !== "dark") {
-          document.documentElement.classList.add("light");
-        }
+        var s = localStorage.getItem("nbl_theme");
+        var dark = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (!dark) document.documentElement.classList.add("light");
       } catch (e) {
         document.documentElement.classList.add("light");
       }
@@ -108,7 +109,7 @@
             Read our <a href="join.html">Join Us guide</a> for open levels, example projects, and what to attach.
           </p>
           <p class="font-mono" style="font-size:0.76rem;color:var(--accent-cyan);margin-bottom:0.9rem">Subject: [NBL Application] PhD/MSc/Intern — Your Name</p>
-          <a class="btn btn-outline btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Application%5D%20PhD%2FMSc%2FIntern%20-%20Your%20Name"><span class="material-symbols-outlined" style="font-size:1rem">mail</span> Email Student Application</a>
+          <a class="btn btn-outline btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Application%5D%20PhD%2FMSc%2FIntern%20-%20Your%20Name"><span class="material-symbols-outlined icon-sm">mail</span> Email Student Application</a>
         </div>
 
         <div class="card" style="border-top:3px solid var(--accent-emerald)">
@@ -118,7 +119,7 @@
             We welcome joint work in printed biosensors, neuromorphic hardware, green 2D inks, and electrical device characterization.
           </p>
           <p class="font-mono" style="font-size:0.76rem;color:var(--accent-emerald);margin-bottom:0.9rem">Subject: [NBL Collaboration] Topic — Your Institution</p>
-          <a class="btn btn-primary btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Collaboration%5D%20Topic%20-%20Your%20Institution"><span class="material-symbols-outlined" style="font-size:1rem">handshake</span> Email Collaboration Inquiry</a>
+          <a class="btn btn-primary btn-sm" href="mailto:lokesh@nitc.ac.in?subject=%5BNBL%20Collaboration%5D%20Topic%20-%20Your%20Institution"><span class="material-symbols-outlined icon-sm">handshake</span> Email Collaboration Inquiry</a>
         </div>
       </div>
 
@@ -200,7 +201,7 @@
                 </p>
               </div>
               <a class="btn btn-outline btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSc41uWs0BVccF5cR6beSnVBbXtm_zGSdeCKjrTpw-nUuaF7IQ/viewform" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined" style="font-size:1rem">open_in_new</span> Open Full Form
+                <span class="material-symbols-outlined icon-sm">open_in_new</span> Open Full Form
               </a>
             </div>
 
@@ -216,7 +217,7 @@
 
             <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;font-size:0.8rem;color:var(--text-muted)">
               <span>Submissions are received directly by Dr. Lokesh Kumar.</span>
-              <a href="mailto:lokesh@nitc.ac.in" style="color:var(--accent-cyan);font-family:var(--font-mono)">Prefer direct email? lokesh@nitc.ac.in &rarr;</a>
+              <span class="u-row" style="gap:0.5rem"><a href="mailto:lokesh@nitc.ac.in" style="color:var(--accent-cyan);font-family:var(--font-mono)">Prefer direct email? lokesh@nitc.ac.in &rarr;</a><button type="button" class="pub-btn" data-copy-email="lokesh@nitc.ac.in"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:1rem">content_copy</span> Copy</button></span>
             </div>
           </div>
 
@@ -246,7 +247,7 @@
         <div>
           <div class="brand" style="margin-bottom:0.5rem">
             <div class="brand-icon" style="width:1.85rem;height:1.85rem;font-size:1rem">
-              <span class="material-symbols-outlined" style="font-size:1.15rem">memory</span>
+              <span class="material-symbols-outlined icon-md">memory</span>
             </div>
             <span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span>
           </div>

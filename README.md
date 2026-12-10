@@ -10,33 +10,43 @@ https://physicistlk.github.io/
 
 | Path | What it is |
 |------|------------|
-| `/` | **NBL landing page** — Neuromorphic Bioelectronics Lab (NBL): hero, research pillars, flagships, facilities, join-the-lab |
-| `/index.html` | **Fab story** — a scroll-driven 3D narrative set inside a semiconductor fabrication facility |
+| `/` (`index.html`) | **NBL landing page** — hero, research themes, selected publications, capabilities, join-the-lab |
+| `/story.html` | **Fab story** — a scroll-driven 3D narrative set inside a semiconductor fabrication facility (built from `fab-src/`) |
 | `/about.html` | Profile, expertise and education |
 | `/research.html` | Research themes and group |
-| `/publications.html` | Publication list |
+| `/publications.html` | Publications and patents, with filters and BibTeX/APA copy |
+| `/join.html` | Openings and how to apply |
 | `/contact.html` | Contact and links |
-| `fab-src/` | Source of the front page — Vite + Three.js. See [`fab-src/README.md`](fab-src/README.md) |
-| `fab-assets/` | Built front-page assets (packed bundle + stylesheet) |
+| `lab.html`, `channel.html` | Redirect stubs kept so old links keep working (to `/` and `/story.html`) |
+| `css/nbl.css`, `js/nbl.js` | Shared styles and behaviour for the academic pages |
+| `fab-src/` | Source of the fab story — Vite + Three.js. See [`fab-src/README.md`](fab-src/README.md) |
+| `fab-assets/` | Built fab-story assets (packed bundle + stylesheet) |
 
-The front page is a **built artifact committed to the repository root**: the
-Pages workflow publishes the repository as it stands, so `index.html` and
-`fab-assets/` at the root are exactly what the browser downloads. The
-academic pages remain plain HTML and can be edited directly.
+The fab story is a **built artifact committed to the repository root**: the
+Pages workflow publishes the repository as it stands. The academic pages are
+plain HTML and can be edited directly.
 
-To change the front page, edit `fab-src/`, rebuild, and copy the output to the
-repository root:
+To change the fab story, edit `fab-src/`, rebuild, and copy the output to the
+repository root. The built page is published as `story.html`:
 
 ```bash
 cd fab-src
 npm ci
 npm run build
-cp dist/index.html ../index.html && cp -r dist/fab-assets/. ../fab-assets/ && cp dist/fab-favicon.svg ../
+cp dist/index.html ../story.html && cp -r dist/fab-assets/. ../fab-assets/ && cp dist/fab-favicon.svg ../
 ```
 
 `npm run build` also runs `npm run verify`, which checks that the published
-page has everything it needs: the packed bundle, the stylesheet, and no
-leftover raw bundle.
+page has everything it needs.
+
+## Site conventions
+
+- Theme: follows the OS setting on first visit, then remembers the visitor's
+  choice (`localStorage` key `nbl_theme`, `light` class on `<html>`).
+- Images: keep portraits and photos under ~150 KB; use WebP for figures. Do not
+  commit source PNGs to the published tree.
+- Social card: `assets/og-card.jpg` (1200×630).
+- Prefer the utility classes at the end of `css/nbl.css` over new inline styles.
 
 ## Working on the front page
 

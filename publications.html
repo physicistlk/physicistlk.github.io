@@ -38,16 +38,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=analytics,arrow_forward,arrow_upward,article,badge,biotech,campaign,check_circle,close,content_copy,dark_mode,domain,filter_center_focus,format_quote,grain,group,handshake,home,light_mode,link,location_on,mail,memory,menu,neurology,open_in_new,play_circle,precision_manufacturing,print,recycling,school,search,send,sensors,spray,terminal,verified,view_in_ar,watch,zoom_in&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/nbl.css">
 
   <script>
     (function () {
       if (/[?&]embed/.test(location.search)) document.documentElement.classList.add("embed");
       try {
-        if (localStorage.getItem("nbl_theme") !== "dark") {
-          document.documentElement.classList.add("light");
-        }
+        var s = localStorage.getItem("nbl_theme");
+        var dark = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (!dark) document.documentElement.classList.add("light");
       } catch (e) {
         document.documentElement.classList.add("light");
       }
@@ -123,10 +123,10 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
           <a class="btn btn-outline btn-sm" href="https://scholar.google.com/citations?user=B5zMjo4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined" style="font-size:1.1rem">school</span> Google Scholar
+            <span class="material-symbols-outlined icon-md">school</span> Google Scholar
           </a>
           <a class="btn btn-outline btn-sm" href="https://orcid.org/0000-0001-7667-8422" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-outlined" style="font-size:1.1rem">badge</span> ORCID: 0000-0001-7667-8422
+            <span class="material-symbols-outlined icon-md">badge</span> ORCID: 0000-0001-7667-8422
           </a>
         </div>
       </div>
@@ -195,7 +195,7 @@
           </div>
           <div class="pub-actions">
             <a class="pub-btn" href="https://doi.org/10.1039/D6MH01891B" target="_blank" rel="noopener noreferrer">
-              <span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI / Royal Society of Chemistry
+              <span class="material-symbols-outlined icon-sm">link</span> DOI / Royal Society of Chemistry
             </a>
             <button type="button" class="pub-btn" data-copy-bibtex='@article{kumar2026sustainable,
   title={Sustainable Microwave-Assisted Synthesis and Rheological Engineering of Screen-Printable Graphene Ink for Flexible Wearable Devices},
@@ -205,10 +205,10 @@
   publisher={Royal Society of Chemistry},
   doi={10.1039/D6MH01891B}
 }'>
-              <span class="material-symbols-outlined" style="font-size:1rem">content_copy</span> Copy BibTeX
+              <span class="material-symbols-outlined icon-sm">content_copy</span> Copy BibTeX
             </button>
             <button type="button" class="pub-btn" data-copy-apa="Kumar, L., Anadkat, D., Wadhwa, R., Pawar, K., & Gupta, D. (2026). Sustainable Microwave-Assisted Synthesis and Rheological Engineering of Screen-Printable Graphene Ink for Flexible Wearable Devices. Materials Horizons. https://doi.org/10.1039/D6MH01891B">
-              <span class="material-symbols-outlined" style="font-size:1rem">format_quote</span> Copy APA
+              <span class="material-symbols-outlined icon-sm">format_quote</span> Copy APA
             </button>
           </div>
         </article>
@@ -238,13 +238,13 @@
   year={2026},
   publisher={Elsevier}
 }'>
-              <span class="material-symbols-outlined" style="font-size:1rem">content_copy</span> Copy BibTeX
+              <span class="material-symbols-outlined icon-sm">content_copy</span> Copy BibTeX
             </button>
             <button type="button" class="pub-btn" data-copy-apa="Kumar, L., Kurup, S., Bhatt, B. B., & Gupta, D. (2026). Bio-Realistic Emulation of Complex Synaptic Plasticity and Logic via a Fully Screen-Printed Flexible Neuromorphic Transistor. Applied Materials Today.">
-              <span class="material-symbols-outlined" style="font-size:1rem">format_quote</span> Copy APA
+              <span class="material-symbols-outlined icon-sm">format_quote</span> Copy APA
             </button>
             <a class="pub-btn" href="https://scholar.google.com/citations?user=B5zMjo4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-              <span class="material-symbols-outlined" style="font-size:1rem">school</span> Google Scholar
+              <span class="material-symbols-outlined icon-sm">school</span> Google Scholar
             </a>
           </div>
         </article>
@@ -273,7 +273,7 @@
           </div>
           <div class="pub-actions">
             <a class="pub-btn" href="https://doi.org/10.1016/j.carbon.2025.120946" target="_blank" rel="noopener noreferrer">
-              <span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI / ScienceDirect
+              <span class="material-symbols-outlined icon-sm">link</span> DOI / ScienceDirect
             </a>
             <button type="button" class="pub-btn" data-copy-bibtex='@article{kumar2025low,
   title={Low Voltage Photo-Thermally Reduced Graphene Oxide Transistor Device Based on Ion Gel Dielectric},
@@ -285,10 +285,10 @@
   publisher={Elsevier},
   doi={10.1016/j.carbon.2025.120946}
 }'>
-              <span class="material-symbols-outlined" style="font-size:1rem">content_copy</span> Copy BibTeX
+              <span class="material-symbols-outlined icon-sm">content_copy</span> Copy BibTeX
             </button>
             <button type="button" class="pub-btn" data-copy-apa="Kumar, L., Bhatt, B. B., & Gupta, D. (2025). Low Voltage Photo-Thermally Reduced Graphene Oxide Transistor Device Based on Ion Gel Dielectric. Carbon, 247, 120946. https://doi.org/10.1016/j.carbon.2025.120946">
-              <span class="material-symbols-outlined" style="font-size:1rem">format_quote</span> Copy APA
+              <span class="material-symbols-outlined icon-sm">format_quote</span> Copy APA
             </button>
           </div>
         </article>
@@ -317,7 +317,7 @@
           </div>
           <div class="pub-actions">
             <a class="pub-btn" href="https://doi.org/10.1039/d3sc03509c" target="_blank" rel="noopener noreferrer">
-              <span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI / Royal Society of Chemistry
+              <span class="material-symbols-outlined icon-sm">link</span> DOI / Royal Society of Chemistry
             </a>
             <button type="button" class="pub-btn" data-copy-bibtex='@article{kumar2024ultrasensitive,
   title={Ultrasensitive Detection of Aromatic Water Pollutants Through Protein Immobilization Driven OECTs},
@@ -330,10 +330,10 @@
   publisher={Royal Society of Chemistry},
   doi={10.1039/d3sc03509c}
 }'>
-              <span class="material-symbols-outlined" style="font-size:1rem">content_copy</span> Copy BibTeX
+              <span class="material-symbols-outlined icon-sm">content_copy</span> Copy BibTeX
             </button>
             <button type="button" class="pub-btn" data-copy-apa="Kumar, L., Sahu, S., Das, S., Gupta, D., & Ananda, R. (2024). Ultrasensitive Detection of Aromatic Water Pollutants Through Protein Immobilization Driven OECTs. Chemical Science, 15(2), 710–719. https://doi.org/10.1039/d3sc03509c">
-              <span class="material-symbols-outlined" style="font-size:1rem">format_quote</span> Copy APA
+              <span class="material-symbols-outlined icon-sm">format_quote</span> Copy APA
             </button>
           </div>
         </article>
@@ -361,7 +361,7 @@
           </div>
           <div class="pub-actions">
             <a class="pub-btn" href="https://doi.org/10.1016/j.sna.2021.113114" target="_blank" rel="noopener noreferrer">
-              <span class="material-symbols-outlined" style="font-size:1rem">link</span> DOI / Elsevier
+              <span class="material-symbols-outlined icon-sm">link</span> DOI / Elsevier
             </a>
             <button type="button" class="pub-btn" data-copy-bibtex='@article{bhatt2021ultra,
   title={An ultra-compressible piezoresistive strain and pressure sensor based on RGO-CNT-Melamine foam composite for biomedical sensing},
@@ -373,10 +373,10 @@
   publisher={Elsevier},
   doi={10.1016/j.sna.2021.113114}
 }'>
-              <span class="material-symbols-outlined" style="font-size:1rem">content_copy</span> Copy BibTeX
+              <span class="material-symbols-outlined icon-sm">content_copy</span> Copy BibTeX
             </button>
             <button type="button" class="pub-btn" data-copy-apa="Bhatt, B. B., Kumar, L., Kushwaha, A., & Gupta, D. (2021). An ultra-compressible piezoresistive strain and pressure sensor based on RGO-CNT-Melamine foam composite for biomedical sensing. Sensors and Actuators A: Physical, 332, 113114. https://doi.org/10.1016/j.sna.2021.113114">
-              <span class="material-symbols-outlined" style="font-size:1rem">format_quote</span> Copy APA
+              <span class="material-symbols-outlined icon-sm">format_quote</span> Copy APA
             </button>
           </div>
         </article>
@@ -430,7 +430,7 @@
             <div class="patent-foot">
               <span class="text-muted">Granted: 10/04/2026</span>
               <a class="pub-btn" href="https://patents.google.com/?q=586571" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined" style="font-size:1rem">verified</span> Google Patents
+                <span class="material-symbols-outlined icon-sm">verified</span> Google Patents
               </a>
             </div>
           </article>
@@ -450,7 +450,7 @@
             <div class="patent-foot">
               <span class="text-muted">Status: Granted</span>
               <a class="pub-btn" href="https://patents.google.com/?q=474656" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined" style="font-size:1rem">verified</span> Google Patents
+                <span class="material-symbols-outlined icon-sm">verified</span> Google Patents
               </a>
             </div>
           </article>
@@ -470,7 +470,7 @@
             <div class="patent-foot">
               <span class="text-muted">Status: Granted</span>
               <a class="pub-btn" href="https://patents.google.com/?q=431170" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined" style="font-size:1rem">verified</span> Google Patents
+                <span class="material-symbols-outlined icon-sm">verified</span> Google Patents
               </a>
             </div>
           </article>
@@ -490,7 +490,7 @@
             <div class="patent-foot">
               <span class="text-muted">Granted: 23 July 2026</span>
               <a class="pub-btn" href="https://patents.google.com/?q=596620" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined" style="font-size:1rem">verified</span> Google Patents
+                <span class="material-symbols-outlined icon-sm">verified</span> Google Patents
               </a>
             </div>
           </article>
@@ -512,7 +512,7 @@
         <div>
           <div class="brand" style="margin-bottom:0.5rem">
             <div class="brand-icon" style="width:1.85rem;height:1.85rem;font-size:1rem">
-              <span class="material-symbols-outlined" style="font-size:1.15rem">memory</span>
+              <span class="material-symbols-outlined icon-md">memory</span>
             </div>
             <span class="brand-lab">Neuromorphic Bioelectronics Lab (NBL)</span>
           </div>
